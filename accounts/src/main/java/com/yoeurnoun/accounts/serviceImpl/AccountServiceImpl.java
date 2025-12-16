@@ -29,7 +29,7 @@ public class AccountServiceImpl implements AccountService{
             return new AccountResponse(123L, "9876543210", "John Doe");
         } else {
             // In a real application, you'd throw an exception like ResourceNotFoundException
-            return new AccountResponse(accountId, "0000000000", "Account Not Found");
+            return new AccountResponse(accountId, "", "Account Not Found");
         }
     }
 
