@@ -3,6 +3,8 @@
  */
 package com.yoeurnoun.accounts.serviceImpl;
 
+import javax.security.auth.login.AccountNotFoundException;
+
 import org.springframework.stereotype.Service;
 
 import com.yoeurnoun.accounts.controller.AccountResponse;
@@ -18,18 +20,15 @@ import lombok.AllArgsConstructor;
 public class AccountServiceImpl implements AccountService{
 
 	@Override
-    public AccountResponse getAccountDetails(Long accountId) {
-        // --- REAL-WORLD SCENARIO ---
-        // 1. Call the repository/DAO to fetch the Account Entity from the database.
-        // 2. Handle cases where the account is not found (throw an exception).
-        // 3. Use the Mapper to convert the Entity to an AccountResponse DTO.
+    public AccountResponse getAccountDetails(Long accountId) throws AccountNotFoundException {
 
         // --- CODING TEST MOCK DATA ---
         if (accountId.equals(123L)) {
             return new AccountResponse(123L, "9876543210", "John Doe");
-        } else {
-            // In a real application, you'd throw an exception like ResourceNotFoundException
-            return new AccountResponse(accountId, "", "Account Not Found");
+        } else if ( accountId.equals(124L) ){
+        	return new AccountResponse(124L, "0966469989", "John Week");
+        }else {          
+        	throw new AccountNotFoundException("Not Found AccountID:"+accountId);
         }
     }
 

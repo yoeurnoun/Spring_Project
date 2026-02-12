@@ -3,6 +3,8 @@
  */
 package com.yoeurnoun.accounts.controller;
 
+import javax.security.auth.login.AccountNotFoundException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +29,7 @@ public class AccountController {
 
     @GetMapping("/details")
     public ResponseEntity<AccountResponse> getAccountDetails(
-            @RequestParam("accountId") Long accountId) {
+            @RequestParam("accountId") Long accountId) throws AccountNotFoundException {
         
         // 1. Call the business logic layer
         AccountResponse account = accountService.getAccountDetails(accountId);
