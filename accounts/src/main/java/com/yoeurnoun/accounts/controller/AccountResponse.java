@@ -1,7 +1,11 @@
 package com.yoeurnoun.accounts.controller;
 
+import lombok.Getter;
+
+@Getter
 public class AccountResponse {
-	private Long accountId;
+    // Getters and Setters:
+    private Long accountId;
     private String accountNumber;
     private String accountHolderName;
 
@@ -13,25 +17,12 @@ public class AccountResponse {
         this.accountHolderName = accountHolderName;
     }
 
-	// Getters and Setters:
-    public Long getAccountId() {
-        return accountId;
-    }
-
     public void setAccountId(Long accountId) {
         this.accountId = accountId;
     }
 
-    public String getAccountNumber() {
-        return accountNumber;
-    }
-
     public void setAccountNumber(String accountNumber) {
         this.accountNumber = accountNumber;
-    }
-
-    public String getAccountHolderName() {
-        return accountHolderName;
     }
 
     public void setAccountHolderName(String accountHolderName) {
