@@ -11,5 +11,5 @@ public interface CustomerService {
 
     CustomerResponse findCustomerByNo(String customerNo);
 
-    CustomerResponse registerNewCustomer(CustomerDto dto);
+    CustomerDto registerNewCustomer(CustomerDto dto);
 }

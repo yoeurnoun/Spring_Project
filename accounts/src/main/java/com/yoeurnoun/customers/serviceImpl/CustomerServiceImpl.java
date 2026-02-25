@@ -48,7 +48,7 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public CustomerResponse registerNewCustomer(CustomerDto dto) {
+    public CustomerDto registerNewCustomer(CustomerDto dto) {
         if (dto.getFirstName() == null || dto.getFirstName().trim().isEmpty()) {
             throw new RuntimeException("Customer First Name cannot be empty.");
         }

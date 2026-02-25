@@ -1,4 +1,5 @@
 package com.yoeurnoun.customers.controller;
+import com.yoeurnoun.customers.common.ApiResponse;
 import com.yoeurnoun.customers.dto.CustomerDto;
 import com.yoeurnoun.customers.service.CustomerService;
 import org.springframework.http.HttpEntity;
@@ -50,9 +51,15 @@ public class CustomerInquiry {
         }
 
         // Call service to process registration
-        CustomerResponse response = customerService.registerNewCustomer(customerDto);
-
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        CustomerDto customerInfo = customerService.registerNewCustomer(customerDto);
+        String customerNo = customerDto.getCustomerNo();
+        // Create the success message
+        ApiResponse<CustomerDto> finalOutput = new ApiResponse<>(
+                "Customer registered successfully with CustomerNo: " + customerDto.getCustomerNo(),
+                HttpStatus.CREATED.value(),
+                customerInfo
+        );
+        return new ResponseEntity<>(finalOutput, HttpStatus.CREATED);
     }
 
 }
