@@ -1,32 +1,58 @@
 package com.yoeurnoun.customers.controller;
+import com.yoeurnoun.customers.dto.CustomerDto;
 import com.yoeurnoun.customers.service.CustomerService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.security.auth.login.AccountNotFoundException;
+import java.util.List;
 import java.util.Map;
 
 @RestController
 public class CustomerInquiry {
 
+    private final CustomerService customerService;
 
-    @Autowired
-    private CustomerService customerService;
-    // Dependency Injection: Spring will inject the AccountServiceImpl here
     public CustomerInquiry(CustomerService customerService) {
         this.customerService = customerService;
     }
 
-    @PostMapping("/customer")
-    public ResponseEntity<CustomerResponse> getCustomerDetails(@RequestBody Map<String, Object> payload) throws AccountNotFoundException {
+    @PostMapping("/customerInquiry")
+    public HttpEntity<List<CustomerResponse>> getCustomerDetails(@RequestBody Map<String, Object> payload) {
 
-        // Extract the ID from the map and cast it
-        Long customerId = Long.valueOf(payload.get("customerId").toString());
-        CustomerResponse customer = customerService.getCustomerDetails(customerId);
-        return new ResponseEntity<>(customer, HttpStatus.OK);
+        List<CustomerResponse> customerList = customerService.findCustomerList();
+
+        return new ResponseEntity<>(customerList, HttpStatus.OK);
     }
+
+    @PostMapping("/customerInquiryByNo")
+    public ResponseEntity<CustomerResponse> getCustomerById(@RequestBody Map<String, Object> payload) {
+
+        String customerNo = payload.get("customerNo").toString();
+
+        CustomerResponse customer = customerService.findCustomerByNo(customerNo);
+
+        if (customer != null) {
+            return new ResponseEntity<>(customer, HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PostMapping("/registerCustomer")
+    public ResponseEntity<?> registerCustomer(@RequestBody CustomerDto customerDto) {
+        // Check condition: Verify if the input is empty or null
+        if (customerDto == null) {
+            return new ResponseEntity<>("Customer data is required", HttpStatus.BAD_REQUEST);
+        }
+
+        // Call service to process registration
+        CustomerResponse response = customerService.registerNewCustomer(customerDto);
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
 }

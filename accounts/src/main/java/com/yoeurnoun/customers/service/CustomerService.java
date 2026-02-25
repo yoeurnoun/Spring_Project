@@ -1,10 +1,15 @@
 package com.yoeurnoun.customers.service;
 
-import com.yoeurnoun.accounts.controller.AccountResponse;
 import com.yoeurnoun.customers.controller.CustomerResponse;
+import com.yoeurnoun.customers.dto.CustomerDto;
 
 import javax.security.auth.login.AccountNotFoundException;
+import java.util.List;
 
 public interface CustomerService {
-    CustomerResponse getCustomerDetails(Long customerId) throws AccountNotFoundException;
+    List<CustomerResponse> findCustomerList();
+
+    CustomerResponse findCustomerByNo(String customerNo);
+
+    CustomerResponse registerNewCustomer(CustomerDto dto);
 }

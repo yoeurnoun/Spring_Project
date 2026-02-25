@@ -1,27 +1,61 @@
 package com.yoeurnoun.customers.serviceImpl;
 
-import com.yoeurnoun.accounts.controller.AccountResponse;
 import com.yoeurnoun.customers.controller.CustomerResponse;
+import com.yoeurnoun.customers.dto.CustomerDto;
+import com.yoeurnoun.customers.mapper.CustomerMapper;
 import com.yoeurnoun.customers.service.CustomerService;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import javax.security.auth.login.AccountNotFoundException;
+import java.util.List;
 
 @Service
-@AllArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
 
+    private final CustomerMapper customerMapper;
+
+    public CustomerServiceImpl(CustomerMapper customerMapper) {
+        this.customerMapper = customerMapper;
+    }
+
     @Override
-    public CustomerResponse getCustomerDetails(Long customerId) throws AccountNotFoundException {
-        // --- CODING TEST MOCK DATA ---
-        if (customerId.equals(12333L)) {
-            return new CustomerResponse(12333L, "9876543210", "John Doe");
-        } else if ( customerId.equals(12334L) ){
-            return new CustomerResponse(12334L, "0966469989", "John Week");
-        }else {
-            throw new AccountNotFoundException("Not Found AccountID:"+customerId);
+    public List<CustomerResponse> findCustomerList() {
+
+        return customerMapper.findCustomerList();
+    }
+
+    @Override
+    public CustomerResponse findCustomerByNo(String customerNo) {
+        CustomerDto dto = customerMapper.findCustomerByNo(customerNo);
+        if (dto == null){
+            return null;
         }
-        //return null;
+        //Prepare outputData
+        CustomerResponse response = new CustomerResponse();
+        response.setCustomerNo(dto.getCustomerNo());
+        response.setLastName(dto.getLastName());
+        response.setFirstName(dto.getFirstName());
+        response.setGender(dto.getGender());
+        response.setDateOfBirth(dto.getDateOfBirth());
+        response.setAddress(dto.getAddress());
+        response.setResidentType(dto.getResidentType());
+        response.setCustomerType(dto.getCustomerType());
+        response.setCustomerStatus(dto.getCustomerStatus());
+        response.setPhoneNo(dto.getPhoneNo());
+        response.setCustomerName(dto.getCustomerName());
+        response.setRegisterBy(dto.getRegisterBy());
+        response.setRegisterBranch(dto.getRegisterBranch());
+
+        return response;
+    }
+
+    @Override
+    public CustomerResponse registerNewCustomer(CustomerDto dto) {
+        if (dto.getFirstName() == null || dto.getFirstName().trim().isEmpty()) {
+            throw new RuntimeException("Customer First Name cannot be empty.");
+        }
+
+        // Logic to save the DTO to PostgreSQL database
+         customerMapper.registerNewCustomer(dto);
+
+        return null;
     }
 }

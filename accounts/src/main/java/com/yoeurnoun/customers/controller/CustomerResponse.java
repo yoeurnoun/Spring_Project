@@ -1,31 +1,24 @@
 package com.yoeurnoun.customers.controller;
 
 import lombok.Getter;
+import lombok.Setter;
 
+@Setter
 @Getter
 public class CustomerResponse {
     // Getters and Setters:
-    private Long customerId;
-    private String customerNumber;
+    private String customerNo;
+    private String firstName;
+    private String lastName;
+    private String gender;
+    private String dateOfBirth;
+    private String address;
+    private String residentType;
+    private String customerType;
+    private String customerStatus;
+    private String phoneNo;
     private String customerName;
+    private String registerBy;
+    private String registerBranch;
 
-    // Constructors, Getters, and Setters (omitted for brevity in this example)
-
-    public CustomerResponse(Long customerId, String customerNumber, String customerName) {
-        this.customerId = customerId;
-        this.customerNumber = customerNumber;
-        this.customerName = customerName;
-    }
-
-    public void setCustomerId(Long customerId) {
-        this.customerId = customerId;
-    }
-
-    public void setCustomerNumber(String customerNumber) {
-        this.customerNumber = customerNumber;
-    }
-
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
-    }
 }

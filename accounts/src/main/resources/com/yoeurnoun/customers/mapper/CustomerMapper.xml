@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.yoeurnoun.customers.mapper.CustomerMapper">
+    <select id="findCustomerList" resultType="com.yoeurnoun.customers.dto.CustomerDto">
+        SELECT
+            CUSTOMERNO				            AS "customerNo"
+             , FIRSTNAME			            AS "firstName"
+             , LASTNAME				            AS "lastName"
+             , GENDER 				            AS "gender"
+             , DATEOFBIRTH 			            AS "dateOfBirth"
+             , ADDRESS				            AS "address"
+             , RESIDENTTYPE 		            AS "residentType"
+             , CUSTOMERTYPE 		            AS "customerType"
+             , CUSTOMERSTATUS		            AS "customerStatus"
+             , PHONENO 				            AS "phoneNo"
+             , CONCAT(FIRSTNAME||' '||LASTNAME) AS "customerName"
+             , FIRSTREGISTERBY 		            AS "registerBy"
+             , REGISTERBRANCH 		            AS "registerBranch"
+        FROM BBANK_CUSTOMERS
+    </select>
+
+    <select id="findCustomerByNo" resultType="com.yoeurnoun.customers.dto.CustomerDto">
+        SELECT
+            CUSTOMERNO				            AS "customerNo"
+             , FIRSTNAME			            AS "firstName"
+             , LASTNAME				            AS "lastName"
+             , GENDER 				            AS "gender"
+             , DATEOFBIRTH 			            AS "dateOfBirth"
+             , ADDRESS				            AS "address"
+             , RESIDENTTYPE 		            AS "residentType"
+             , CUSTOMERTYPE 		            AS "customerType"
+             , CUSTOMERSTATUS		            AS "customerStatus"
+             , PHONENO 				            AS "phoneNo"
+             , CONCAT(FIRSTNAME||' '||LASTNAME) AS "customerName"
+             , FIRSTREGISTERBY 		            AS "registerBy"
+             , REGISTERBRANCH 		            AS "registerBranch"
+        FROM BBANK_CUSTOMERS
+        WHERE CUSTOMERNO = #{customerNo}
+    </select>
+
+    <insert id="registerNewCustomer" parameterType="com.yoeurnoun.customers.dto.CustomerDto">
+        INSERT INTO BBANK_CUSTOMERS (
+            CUSTOMERNO,
+            FirstName,
+            LastName,
+            Gender,
+            DateOfBirth,
+            Address,
+            ResidentType,
+            CustomerType,
+            CustomerStatus,
+            PhoneNo,
+            FirstRegisterBy,
+            RegisterBranch,
+            FirstRegisterDate
+        ) VALUES (
+             #{customerNo,jdbcType=VARCHAR },
+             #{firstName},
+             #{lastName},
+             #{gender},
+             #{dateOfBirth}::date,
+             #{address},
+             #{residentType},
+             #{customerType},
+             #{customerStatus},
+             #{phoneNo},
+             #{registerBy},
+             #{registerBranch},
+             CURRENT_TIMESTAMP
+        )
+    </insert>
+
+</mapper>
