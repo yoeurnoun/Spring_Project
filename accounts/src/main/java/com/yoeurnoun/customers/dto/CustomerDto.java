@@ -19,4 +19,5 @@ public class CustomerDto {
     private String customerName;
     private String registerBy;
     private String registerBranch;
+    private String modifyBy;
 }

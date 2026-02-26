@@ -72,4 +72,25 @@
         )
     </insert>
 
+    <update id="updateCustomer" parameterType="com.yoeurnoun.customers.dto.CustomerDto">
+        UPDATE BBANK_CUSTOMERS
+        SET
+            FirstName         = COALESCE(#{firstName}, FirstName),
+            LastName          = COALESCE(#{lastName}, LastName),
+            Gender            = COALESCE(#{gender}, Gender),
+            DateOfBirth       = COALESCE(#{dateOfBirth}::date, DateOfBirth),
+            Address           = COALESCE(#{address}, Address),
+            ResidentType      = COALESCE(#{residentType}, ResidentType),
+            CustomerType      = COALESCE(#{customerType}, CustomerType),
+            CustomerStatus    = COALESCE(#{customerStatus}, CustomerStatus),
+            PhoneNo           = COALESCE(#{phoneNo}, PhoneNo),
+            -- Metadata: Keep the original registration info if it exists
+            FirstRegisterBy   = COALESCE(FirstRegisterBy, #{registerBy}),
+            RegisterBranch    = COALESCE(RegisterBranch, #{registerBranch}),
+            FirstRegisterDate = COALESCE(FirstRegisterDate, CURRENT_TIMESTAMP),
+            MODIFYBY 		  = COALESCE(modifyby, #{modifyBy}),
+            MODIFYDATE 		  = COALESCE(modifydate , CURRENT_TIMESTAMP)
+        WHERE CUSTOMERNO = #{customerNo, jdbcType=VARCHAR}
+    </update>
+
 </mapper>

@@ -58,4 +58,9 @@ public class CustomerServiceImpl implements CustomerService {
 
         return null;
     }
+
+    @Override
+    public boolean updateCustomer(CustomerDto dto) {
+        return customerMapper.updateCustomer(dto);
+    }
 }

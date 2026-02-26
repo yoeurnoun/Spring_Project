@@ -6,6 +6,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,11 +14,11 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-public class CustomerInquiry {
+public class CustomerInfo {
 
     private final CustomerService customerService;
 
-    public CustomerInquiry(CustomerService customerService) {
+    public CustomerInfo(CustomerService customerService) {
         this.customerService = customerService;
     }
 
@@ -57,9 +58,29 @@ public class CustomerInquiry {
         ApiResponse<CustomerDto> finalOutput = new ApiResponse<>(
                 "Customer registered successfully with CustomerNo: " + customerDto.getCustomerNo(),
                 HttpStatus.CREATED.value(),
-                customerInfo
+                customerDto
         );
         return new ResponseEntity<>(finalOutput, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/updateCustomer")
+    public ResponseEntity<?> updateCustomer(@RequestBody CustomerDto customerDto) {
+
+        if( customerDto.getCustomerNo() == null ){
+            return new ResponseEntity<>("Customer Number is required", HttpStatus.BAD_REQUEST);
+        }
+
+        try {
+            boolean isUpdated = customerService.updateCustomer(customerDto);
+
+            if (isUpdated) {
+                return new ResponseEntity<>("Customer updated successfully", HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>("Customer not found", HttpStatus.NOT_FOUND);
+            }
+        } catch (Exception e) {
+            return new ResponseEntity<>("Error updating customer: " + e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
 }

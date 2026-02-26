@@ -11,6 +11,7 @@ public interface CustomerMapper {
 
     CustomerDto findCustomerByNo(String customerNo);
 
-
     void registerNewCustomer(CustomerDto dto);
+
+    boolean updateCustomer(CustomerDto dto);
 }
