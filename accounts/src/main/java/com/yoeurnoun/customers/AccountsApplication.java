@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
 
 @SpringBootApplication
-@ComponentScan(basePackages = {"com.yoeurnoun"})
+@ComponentScan(basePackages = {"com.yoeurnoun", "SecurityJWT"})
 @MapperScan("com.yoeurnoun.customers.mapper")
 public class AccountsApplication {
 

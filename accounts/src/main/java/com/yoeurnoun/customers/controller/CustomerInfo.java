@@ -22,7 +22,7 @@ public class CustomerInfo {
         this.customerService = customerService;
     }
 
-    @PostMapping("/customerInquiry")
+    @PostMapping("/api/auth/customerInquiry")
     public HttpEntity<List<CustomerResponse>> getCustomerDetails(@RequestBody Map<String, Object> payload) {
 
         List<CustomerResponse> customerList = customerService.findCustomerList();
@@ -30,7 +30,7 @@ public class CustomerInfo {
         return new ResponseEntity<>(customerList, HttpStatus.OK);
     }
 
-    @PostMapping("/customerInquiryByNo")
+    @PostMapping("/api/auth/customerInquiryByNo")
     public ResponseEntity<CustomerResponse> getCustomerById(@RequestBody Map<String, Object> payload) {
 
         String customerNo = payload.get("customerNo").toString();
@@ -44,26 +44,29 @@ public class CustomerInfo {
         }
     }
 
-    @PostMapping("/registerCustomer")
+    @PostMapping("/api/auth/registerCustomer")
     public ResponseEntity<?> registerCustomer(@RequestBody CustomerDto customerDto) {
         // Check condition: Verify if the input is empty or null
         if (customerDto == null) {
             return new ResponseEntity<>("Customer data is required", HttpStatus.BAD_REQUEST);
         }
-
+        String firstName = customerDto.getFirstName() != null ? customerDto.getFirstName() : "";
+        String lastName = customerDto.getLastName() != null ? customerDto.getLastName() : "";
+        customerDto.setCustomerName(firstName + " " + lastName);
         // Call service to process registration
         CustomerDto customerInfo = customerService.registerNewCustomer(customerDto);
-        String customerNo = customerDto.getCustomerNo();
         // Create the success message
         ApiResponse<CustomerDto> finalOutput = new ApiResponse<>(
                 "Customer registered successfully with CustomerNo: " + customerDto.getCustomerNo(),
                 HttpStatus.CREATED.value(),
                 customerDto
         );
+        String customerName = customerDto.getFirstName()+' '+ customerDto.getLastName();
+        System.out.println("customerName: "+customerName);
         return new ResponseEntity<>(finalOutput, HttpStatus.CREATED);
     }
 
-    @PutMapping("/updateCustomer")
+    @PutMapping("/api/auth/updateCustomer")
     public ResponseEntity<?> updateCustomer(@RequestBody CustomerDto customerDto) {
 
         if( customerDto.getCustomerNo() == null ){
